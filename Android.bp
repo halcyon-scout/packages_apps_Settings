@@ -53,6 +53,7 @@ android_library {
     ],
 
     srcs: [
+        ":halcyon-scout-liquid-src",
         "src/**/*.java",
         "src/**/*.kt",
     ],
