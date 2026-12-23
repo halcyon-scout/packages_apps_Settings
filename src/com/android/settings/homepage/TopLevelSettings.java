@@ -245,6 +245,24 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                 savedInstanceState);
         recyclerView.setVerticalScrollBarEnabled(false);
         recyclerView.setHorizontalScrollBarEnabled(false);
+        recyclerView.addOnChildAttachStateChangeListener(
+                new RecyclerView.OnChildAttachStateChangeListener() {
+                    private final java.util.Map<View, org.halcyon.liquid.Liquid> mFrames =
+                            new java.util.IdentityHashMap<>();
+
+                    @Override
+                    public void onChildViewAttachedToWindow(View row) {
+                        if (row.findViewById(android.R.id.title) == null) return;
+                        mFrames.put(row, org.halcyon.liquid.Liquid.outline(row,
+                                org.halcyon.liquid.LiquidPolicy.SETTINGS, 20));
+                    }
+
+                    @Override
+                    public void onChildViewDetachedFromWindow(View row) {
+                        org.halcyon.liquid.Liquid frame = mFrames.remove(row);
+                        if (frame != null) frame.close();
+                    }
+                });
 
         recyclerView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
             @Override
